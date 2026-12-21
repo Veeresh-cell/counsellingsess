@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Counselling Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <span class="brand-icon">✦</span>
+        <div>
+            <strong>PathFinder</strong>
+            <small>Career Counselling</small>
+        </div>
+    </div>
+
+    <nav>
+        <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav-btn" data-page="register">＋ New Registration</button>
+        <button class="nav-btn" data-page="students">♙ Student Records</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="avatar">CC</div>
+        <div>
+            <strong>Career Centre</strong>
+            <small>Portal administrator</small>
+        </div>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">STUDENT GUIDANCE PLATFORM</p>
+            <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <button class="primary-btn" id="topRegister">＋ Add Student</button>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardPage" class="page">
+
+        <div class="welcome">
+            <div>
+                <p class="eyebrow light">YOUR STUDENTS. THEIR FUTURE.</p>
+                <h2>Help every student find their path.</h2>
+                <p>Manage registrations and understand student career goals.</p>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Students</span>
+                    <span class="stat-icon purple">♙</span>
+                </div>
+                <h2 id="totalStudents">0</h2>
+                <small>Registered students</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Sessions Booked</span>
+                    <span class="stat-icon blue">▣</span>
+                </div>
+                <h2 id="totalSessions">0</h2>
+                <small>Counselling sessions</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Career Interests</span>
+                    <span class="stat-icon orange">◎</span>
+                </div>
+                <h2 id="careerCount">0</h2>
+                <small>Different career fields</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Online Sessions</span>
+                    <span class="stat-icon green">⌁</span>
+                </div>
+                <h2 id="onlineCount">0</h2>
+                <small>Online counselling</small>
+            </article>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Career Interests</h3>
+                        <p>Student career field analysis</p>
+                    </div>
+                </div>
+                <div id="careerChart"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Education Overview</h3>
+                        <p>Students by course</p>
+                    </div>
+                </div>
+                <div id="educationChart"></div>
+            </article>
+
+        </div>
+
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Recent Registrations</h3>
+                    <p>Latest students registered</p>
+                </div>
+                <button class="text-btn" data-goto="students">View All →</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Education</th>
+                            <th>Career Interest</th>
+                            <th>Session Date</th>
+                            <th>Mode</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentRows"></tbody>
+                </table>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- REGISTRATION -->
+    <section id="registerPage" class="page hidden">
+
+        <div class="panel form-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Student Registration</h3>
+                    <p>Enter student details and counselling preferences.</p>
+                </div>
+            </div>
+
+            <form id="studentForm">
+
+                <h4>Personal Information</h4>
+
+                <div class="form-grid">
+
+                    <label>Full Name *
+                        <input name="name" required>
+                    </label>
+
+                    <label>Email Address *
+                        <input name="email" type="email" required>
+                    </label>
+
+                    <label>Phone Number *
+                        <input name="phone" type="tel"
+                        pattern="[0-9]{10}" required>
+                    </label>
+
+                    <label>Age *
+                        <input name="age" type="number"
+                        min="15" max="70" required>
+                    </label>
+
+                    <label>Gender
+                        <select name="gender">
+                            <option value="">Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>City
+                        <input name="city">
+                    </label>
+
+                </div>
+
+                <h4>Educational Background</h4>
+
+                <div class="form-grid">
+
+                    <label>College Name *
+                        <input name="college" required>
+                    </label>
+
+                    <label>Course *
+                        <select name="course" required>
+                            <option value="">Select Course</option>
+                            <option>BE / B.Tech</option>
+                            <option>B.Sc</option>
+                            <option>BCA</option>
+                            <option>B.Com</option>
+                            <option>BA</option>
+                            <option>Diploma</option>
+                            <option>M.Tech / ME</option>
+                            <option>M.Sc</option>
+                            <option>MCA</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>Department *
+                        <input name="department" required>
+                    </label>
+
+                    <label>Semester *
+                        <select name="semester" required>
+                            <option value="">Select Semester</option>
+                            <option>1st Semester / Year</option>
+                            <option>2nd Semester / Year</option>
+                            <option>3rd Semester / Year</option>
+                            <option>4th Semester / Year</option>
+                            <option>5th Semester / Year</option>
+                            <option>6th Semester / Year</option>
+                            <option>7th Semester / Year</option>
+                            <option>8th Semester / Year</option>
+                            <option>Final Year</option>
+                            <option>Graduate</option>
+                        </select>
+                    </label>
+
+                    <label>CGPA / Percentage
+                        <input name="cgpa">
+                    </label>
+
+                </div>
+
+                <h4>Career Interests</h4>
+
+                <div class="form-grid">
+
+                    <label>Career Interest *
+                        <select name="career" required>
+                            <option value="">Select Career</option>
+                            <option>Software Development</option>
+                            <option>Web Development</option>
+                            <option>AI / Machine Learning</option>
+                            <option>Data Science</option>
+                            <option>Cybersecurity</option>
+                            <option>Cloud Computing</option>
+                            <option>UI / UX Design</option>
+                            <option>Government Jobs</option>
+                            <option>Higher Education</option>
+                            <option>Business / Entrepreneurship</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>Career Goal
+                        <input name="goal">
+                    </label>
+
+                    <label class="full">Skills to Improve
+                        <textarea name="skills" rows="3"></textarea>
+                    </label>
+
+                </div>
+
+                <h4>Preferred Counselling Session</h4>
+
+                <div class="form-grid">
+
+                    <label>Preferred Date *
+                        <input name="sessionDate" type="date"
+                        id="sessionDate" required>
+                    </label>
+
+                    <label>Preferred Time *
+                        <select name="sessionTime" required>
+                            <option value="">Select Time</option>
+                            <option>10:00 AM - 11:00 AM</option>
+                            <option>11:00 AM - 12:00 PM</option>
+                            <option>2:00 PM - 3:00 PM</option>
+                            <option>3:00 PM - 4:00 PM</option>
+                            <option>4:00 PM - 5:00 PM</option>
+                        </select>
+                    </label>
+
+                    <label>Session Mode *
+                        <select name="mode" required>
+                            <option value="">Select Mode</option>
+                            <option>Online</option>
+                            <option>Offline</option>
+                        </select>
+                    </label>
+
+                    <label>Additional Message
+                        <textarea name="message" rows="2"></textarea>
+                    </label>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="secondary-btn">Clear Form</button>
+                    <button type="submit" class="primary-btn">
+                        Save Registration →
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </section>
+
+    <!-- PREVIOUS STUDENT RECORDS -->
+    <section id="studentsPage" class="page hidden">
+
+        <article class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Student Records</h3>
+                    <p>Search and manage student registrations.</p>
+                </div>
+                <button class="primary-btn" id="recordsRegister">
+                    + Add Student
+                </button>
+            </div>
+
+            <div class="toolbar">
+                <input id="searchInput"
+                placeholder="Search student, department, career...">
+
+                <select id="careerFilter">
+                    <option value="">All Career Fields</option>
+                </select>
+
+                <button class="secondary-btn" id="exportBtn">
+                    Export CSV
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Contact</th>
+                            <th>Education</th>
+                            <th>Career</th>
+                            <th>Session</th>
+                            <th>Mode</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentRows"></tbody>
+                </table>
+            </div>
+
+            <p id="recordCount"></p>
+
+        </article>
+
+    </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
